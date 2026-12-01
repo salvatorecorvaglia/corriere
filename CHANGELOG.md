@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-01
+
+### Changed
+
+- Update pnpm to `12.23.0`, Biome to `2.6.9`, Node.js type definitions to `26.6.11`, and Vitest with V8 coverage to `5.1.2`. Refresh the pnpm lockfile and extend the pnpm release-age exception to the updated Node.js type definitions.
+
 ## [1.3.1] - 2026-11-20
 
 ### Changed
