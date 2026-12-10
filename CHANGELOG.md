@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Update Biome to `2.6.10` and Playwright to `1.65.2`. Refresh the pnpm lockfile, including Vite `8.4.2`.
+
 ## [1.3.2] - 2026-12-01
 
 ### Changed
