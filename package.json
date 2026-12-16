@@ -65,11 +65,11 @@
     "build:types": "node scripts/build-types.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
-    "@playwright/test": "^1.65.2",
+    "@biomejs/biome": "^2.6.11",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
-    "jsdom": "^31.1.0",
+    "jsdom": "^31.3.0",
     "publint": "0.3.25",
     "tsup": "^9.0.0",
     "typescript": "^7.0.2",
