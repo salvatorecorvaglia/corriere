@@ -10,6 +10,7 @@ lib/
 out/
 build/
 *.tsbuildinfo
+*.tgz
 
 # Cache & Testing
 coverage/
@@ -49,8 +50,14 @@ ehthumbs.db
 .Spotlight-V100
 .Trashes
 
+# Local runtime & deployment state
+/state/
+.update-state/
+
 # Real-browser test artifacts
 playwright-report/
+blob-report/
+playwright/.cache/
 test-results/
 
 # AI Tools & Agents
@@ -70,6 +77,8 @@ claude-settings.json
 .antigravitycli/
 .copilot/
 .codex/
+.agents/
+.opencode/
 .cagent/
 .cursor/
 .windsurf/
