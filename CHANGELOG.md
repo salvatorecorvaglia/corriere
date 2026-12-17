@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Update Biome to `2.6.10` and Playwright to `1.65.2`. Refresh the pnpm lockfile, including Vite `8.4.2`.
+- Update Biome to `2.6.11` and Playwright to `1.66.0`. Refresh the pnpm lockfile, including Vite `8.4.3`, and update Node.js type definitions to `26.6.12` and jsdom to `31.3.0`.
+- Require successful CI for the tagged commit before building release artifacts, allow manual CI runs, and skip ordinary CI jobs during release builds.
 
 ## [1.3.2] - 2026-12-01
 
