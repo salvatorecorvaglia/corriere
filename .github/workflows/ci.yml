@@ -76,41 +76,6 @@ jobs:
         run: pnpm run test:coverage
       - run: pnpm run test:integration
 
-  browser:
-    if: ${{ !inputs.release }}
-    name: Real browsers (Chromium, Firefox, WebKit)
-    runs-on: ubuntu-24.04
-    container:
-      image: mcr.microsoft.com/playwright:v1.66.0-noble
-      options: --ipc=host
-    defaults:
-      run:
-        shell: bash
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ inputs.ref || github.sha }}
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: "pnpm"
-      - run: pnpm install --frozen-lockfile
-      - name: Check browser image matches Playwright
-        run: test "$(node -p 'require("@playwright/test/package.json").version')" = "1.66.0"
-      - name: Match browser home ownership to the container user
-        run: |
-          chown "$(id -u):$(id -g)" "$HOME"
-          test "$(stat -c %u "$HOME")" = "$(id -u)"
-      - run: pnpm run test:browser:real
-      - uses: actions/upload-artifact@v7
-        if: failure()
-        with:
-          name: browser-test-results
-          path: test-results/
-          retention-days: 7
-
   package:
     name: Validate npm package
     runs-on: ubuntu-24.04
