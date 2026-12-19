@@ -1,0 +1,48 @@
+* { box-sizing: border-box }
+body { margin: auto; width: min(1120px, 90%); background: #faf9f5; color: #122037; font: 16px/1.6 system-ui, sans-serif }
+header, strong, nav, .install, .examples { display: flex; align-items: center }
+header { padding: 24px 0; justify-content: space-between; border-bottom: 1px solid #dcdcd7 }
+strong { gap: 10px; font-size: 21px; letter-spacing: -.05em }
+nav { gap: clamp(12px, 3vw, 36px); font-size: 15px }
+a { color: inherit; text-decoration: none; font-weight: 600 }
+a:hover { text-decoration: underline }
+section, .features { display: grid; gap: 6%; grid-template-columns: 44% 50% }
+section { align-items: center; padding: clamp(60px, 8vw, 110px) 0 }
+small, code, button, select { font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace }
+small { text-transform: uppercase; letter-spacing: .09em; color: #a63d09; font-size: 12px; font-weight: bold }
+h1 { font-size: clamp(64px, 8vw, 105px); letter-spacing: -.08em; margin: 14px 0; line-height: 1 }
+span { color: #ff8037 }
+p { font-size: clamp(18px, 1.65vw, 21px); color: #455369; max-width: 440px }
+p code { font-size: .94em }
+.install { background: white; border: 1px solid #dcdcd7; padding: 6px; border-radius: 10px; max-width: 390px; justify-content: space-between; margin: 32px 0 18px }
+button, select { cursor: pointer; color: inherit; background: transparent; border: 0; padding: 8px }
+.install button { background: #ff914c; border-radius: 6px; font-weight: bold; min-width: 74px }
+.install button:hover { background: #ffac72 }
+.guide { font-size: 15px }
+.editor { background: #101d31; color: #eef4fa; border-radius: 16px; box-shadow: 0 20px 36px -18px #12203755; min-width: 0 }
+.examples { border-bottom: 1px solid #334056; padding: 0 5%; gap: 12px }
+.examples button { padding: 18px 10px; color: #b6c3d6; border-bottom: 2px solid transparent }
+.examples button:hover { color: white }
+.examples [aria-pressed=true] { color: #ffac72; border-color: currentColor }
+pre { margin: 0; padding: 7% 6%; overflow: auto; min-height: 21em; font-size: 15px }
+pre code { font-size: inherit; line-height: 1.85 }
+b { color: #ffab73; font-weight: normal }
+i, em { font-style: normal; color: #9de0c2 }
+em { color: #94ccff }
+.features { grid-template-columns: repeat(3, 1fr); color: #526074 }
+article, footer { border-top: 1px solid #dcdcd7; padding: 28px 0 }
+h2 { font-size: 21px; letter-spacing: -.04em; color: #122037; margin: 12px 0 6px }
+footer { margin-top: 40px; font-size: 14px; color: #526074 }
+@media (max-width: 950px) {
+  body { max-width: 610px }
+  section, .features { grid-template-columns: 100%; gap: 0 }
+  section { gap: 42px }
+}
+@media (max-width: 500px) {
+  strong { font-size: 17px; gap: 6px }
+  img { width: 30px; height: 30px }
+  nav, select, code, button { font-size: 12px }
+  select { padding: 3px }
+  .install button { min-width: 58px }
+  pre { font-size: 3.2vw }
+}

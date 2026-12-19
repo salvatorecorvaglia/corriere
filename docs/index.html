@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corriere — HTTP client for JavaScript and TypeScript</title>
+<meta name="description" content="Make typed HTTP requests with native fetch, automatic retries, caching and streaming. Corriere has zero runtime dependencies.">
+<link rel="icon" href="corriere.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong><img src="corriere.svg" width="40" height="40" alt="">Corriere</strong>
+  <nav>
+    <a href="https://github.com/salvatorecorvaglia/corriere#readme">Docs</a>
+    <a href="https://www.npmjs.com/package/corriere">npm</a>
+    <a href="https://github.com/salvatorecorvaglia/corriere">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+<section>
+  <div>
+    <small>JavaScript / TypeScript</small>
+    <h1>Corriere<span>.</span></h1>
+    <p>An HTTP client built on native <code>fetch</code>. Get retries, caching and streaming with zero runtime dependencies.</p>
+    <div class="install">
+      <select aria-label="Package manager">
+        <option>npm</option><option>pnpm</option><option>yarn</option><option>bun</option>
+      </select>
+      <code id="command">npm install corriere</code>
+      <button aria-live="polite">Copy</button>
+    </div>
+    <a class="guide" href="https://github.com/salvatorecorvaglia/corriere#quick-start-">Read the quick start →</a>
+  </div>
+  <div class="editor">
+    <div class="examples" aria-label="Request examples" role="group">
+      <button aria-pressed="true">GET</button>
+      <button aria-pressed="false">POST</button>
+      <button aria-pressed="false">Client</button>
+    </div>
+    <pre><code><b>import</b> corriere <b>from</b> <i>'corriere'</i>
+
+<b>const</b> { data } = <b>await</b> corriere.<em>get</em>(
+  <i>'https://api.example.com/users/1'</i>
+)
+
+console.<em>log</em>(data)</code></pre>
+    <pre hidden><code><b>import</b> corriere <b>from</b> <i>'corriere'</i>
+
+<b>const</b> { data } = <b>await</b> corriere.<em>post</em>(
+  <i>'https://api.example.com/users'</i>,
+  { name: <i>'Ada'</i> }
+)
+
+console.<em>log</em>(data)</code></pre>
+    <pre hidden><code><b>import</b> corriere <b>from</b> <i>'corriere'</i>
+
+<b>const</b> api = corriere.<em>create</em>({
+  baseURL: <i>'https://api.example.com'</i>,
+  timeout: <span>5000</span>
+})
+
+<b>const</b> { data } = <b>await</b> api.<em>get</em>(<i>'/users'</i>)</code></pre>
+  </div>
+</section>
+<div class="features">
+  <article><small>01 / Reliability</small><h2>Retry failed requests</h2>Choose which responses trigger a retry and how long to wait between attempts.</article>
+  <article><small>02 / Performance</small><h2>Skip duplicate work</h2>Share identical GET requests in flight and cache responses for a duration you control.</article>
+  <article><small>03 / Streaming</small><h2>Read data as it arrives</h2>Use an async iterator to process a response line by line, including server-sent events.</article>
+</div>
+</main>
+<footer>Node.js 22.13+ · Browsers with fetch · ESM &amp; CommonJS</footer>
+<script>
+const manager = document.querySelector('select')
+const command = document.querySelector('#command')
+const copy = document.querySelector('.install button')
+let reset
+manager.onchange = () => {
+  command.textContent = manager.value + (manager.value === 'npm' ? ' install ' : ' add ') + 'corriere'
+  copy.textContent = 'Copy'
+}
+copy.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(command.textContent)
+    copy.textContent = 'Copied'
+  } catch {
+    window.getSelection().selectAllChildren(command)
+    copy.textContent = 'Select'
+  }
+  clearTimeout(reset)
+  reset = setTimeout(() => copy.textContent = 'Copy', 1800)
+}
+const buttons = document.querySelectorAll('.examples button')
+const snippets = document.querySelectorAll('pre')
+buttons.forEach((button, index) => {
+  button.onclick = () => buttons.forEach((item, i) => {
+    item.setAttribute('aria-pressed', i === index)
+    snippets[i].hidden = i !== index
+  })
+})
+</script>
+</body>
+</html>
