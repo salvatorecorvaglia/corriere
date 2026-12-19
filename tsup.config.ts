@@ -27,7 +27,7 @@ export default defineConfig([
     // Type declarations are emitted by TypeScript 7 in build:types.
     dts: false,
     silent: false,
-    target: 'node22',
+    target: 'node24',
     platform: 'node',
     noExternal: [],
     sourcemap: true,
@@ -42,7 +42,7 @@ export default defineConfig([
     // Type declarations are emitted by TypeScript 7 in build:types.
     dts: false,
     silent: false,
-    target: 'node22',
+    target: 'node24',
     platform: 'node',
     noExternal: [],
     sourcemap: true,

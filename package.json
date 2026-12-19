@@ -19,7 +19,7 @@
   "homepage": "https://github.com/salvatorecorvaglia/corriere",
   "sideEffects": false,
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=24.15.0"
   },
   "publishConfig": {
     "access": "public",

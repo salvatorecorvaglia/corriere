@@ -40,7 +40,7 @@ jobs:
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint
@@ -56,7 +56,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       matrix:
-        node-version: [22, 24, 26]
+        node-version: [24, 26]
       fail-fast: false
     steps:
       - uses: actions/checkout@v7
@@ -68,11 +68,11 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
-      - if: matrix.node-version != 22
+      - if: matrix.node-version != 24
         run: pnpm test
-      - if: matrix.node-version == 22
+      - if: matrix.node-version == 24
         run: pnpm run test:browser
-      - if: matrix.node-version == 22
+      - if: matrix.node-version == 24
         run: pnpm run test:coverage
       - run: pnpm run test:integration
 
@@ -94,7 +94,7 @@ jobs:
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - name: Check browser image matches Playwright

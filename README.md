@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Node.js-22.13%2B-397dbf?style=flat-square&labelColor=14161b&logo=nodedotjs&logoColor=white" alt="Node.js 22.13+">
+  <img src="https://img.shields.io/badge/Node.js-24.15%2B-397dbf?style=flat-square&labelColor=14161b&logo=nodedotjs&logoColor=white" alt="Node.js 24.15+">
   <img src="https://img.shields.io/badge/Module-ESM%20%7C%20CJS-c3437b?style=flat-square&labelColor=14161b" alt="Module ESM | CJS">
   <img src="https://img.shields.io/badge/Dependencies-zero-af7928?style=flat-square&labelColor=14161b" alt="Dependencies zero">
   <img src="https://img.shields.io/badge/built%20with-TypeScript%20%C2%B7%20tsup%20%C2%B7%20Vitest-6850d8?style=flat-square&labelColor=14161b" alt="Built with TypeScript · tsup · Vitest">
@@ -46,10 +46,6 @@
 ---
 
 ## Installation
-
-Corriere requires Node.js **22.13.0 or newer**. It uses native `fetch` and Web APIs;
-browser applications need an environment that provides those APIs. The package ships
-ESM, CommonJS, and TypeScript declarations.
 
 Install Corriere using your preferred package manager:
 
