@@ -153,7 +153,7 @@ describe('interceptorManager', () => {
     const manager = new InterceptorManager();
 
     const id1 = manager.use(() => {});
-    const _id2 = manager.use(() => {});
+    manager.use(() => {});
     manager.eject(id1);
 
     const handlers = manager.handlers;
