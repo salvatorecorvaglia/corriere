@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Redesign the GitHub Pages site with Corriere’s midnight blue and orange palette.
+
 ## [1.4.0] - 2026-12-19
 
 ### Changed
