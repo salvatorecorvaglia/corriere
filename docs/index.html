@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1424">
 <title>Corriere — HTTP client for JavaScript and TypeScript</title>
 <meta name="description" content="Make typed HTTP requests with native fetch, automatic retries, caching and streaming. Corriere has zero runtime dependencies.">
 <link rel="icon" href="corriere.svg">
@@ -28,16 +29,16 @@
         <option>npm</option><option>pnpm</option><option>yarn</option><option>bun</option>
       </select>
       <code id="command">npm install corriere</code>
-      <button aria-live="polite">Copy</button>
+      <button type="button" aria-live="polite">Copy</button>
     </div>
     <a class="guide" href="https://github.com/salvatorecorvaglia/corriere#quick-start-">Read the quick start →</a>
   </div>
   <div class="editor">
-    <div class="examples" aria-label="Request examples" role="group">
-      <button aria-pressed="true">GET</button>
-      <button aria-pressed="false">POST</button>
-      <button aria-pressed="false">Client</button>
-    </div>
+    <fieldset class="examples" aria-label="Request examples">
+      <button type="button" aria-pressed="true">GET</button>
+      <button type="button" aria-pressed="false">POST</button>
+      <button type="button" aria-pressed="false">Client</button>
+    </fieldset>
     <pre><code><b>import</b> corriere <b>from</b> <i>'corriere'</i>
 
 <b>const</b> { data } = <b>await</b> corriere.<em>get</em>(
