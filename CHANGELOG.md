@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Require Node.js `24.15.0` or later.
+- Update TypeScript to `7.1.2` and Playwright to `1.66.1`. Target Node.js 24
+  in both builds.
+- Deploy the GitHub Pages site from `site/` with GitHub Actions.
 - Redesign the GitHub Pages site with Corriere’s midnight blue and orange palette.
 
 ## [1.4.0] - 2026-12-19
