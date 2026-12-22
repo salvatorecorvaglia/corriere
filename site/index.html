@@ -77,7 +77,7 @@ const command = document.querySelector('#command')
 const copy = document.querySelector('.install button')
 let reset
 manager.onchange = () => {
-  command.textContent = manager.value + (manager.value === 'npm' ? ' install ' : ' add ') + 'corriere'
+  command.textContent = `${manager.value}${manager.value === 'npm' ? ' install ' : ' add '}corriere`
   copy.textContent = 'Copy'
 }
 copy.onclick = async () => {

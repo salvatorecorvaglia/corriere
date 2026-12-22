@@ -81,7 +81,7 @@ jobs:
     name: Real browsers (Chromium, Firefox, WebKit)
     runs-on: ubuntu-24.04
     container:
-      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
       options: --ipc=host
     defaults:
       run:
@@ -98,7 +98,7 @@ jobs:
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - name: Check browser image matches Playwright
-        run: test "$(node -p 'require("@playwright/test/package.json").version')" = "1.66.0"
+        run: test "$(node -p 'require("@playwright/test/package.json").version')" = "1.66.1"
       - name: Match browser home ownership to the container user
         run: |
           chown "$(id -u):$(id -g)" "$HOME"
