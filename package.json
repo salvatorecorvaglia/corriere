@@ -65,7 +65,7 @@
     "build:types": "node scripts/build-types.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
