@@ -128,50 +128,25 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Extract Changelog Section
-        id: extract_changelog
-        env:
-          TAG_NAME: ${{ github.ref_name }}
+      - name: Extract release notes from CHANGELOG.md
         run: |
-          node -e "
-            const fs = require('fs');
-            const crypto = require('crypto');
-            const tag = process.env.TAG_NAME || '';
-            const version = tag.startsWith('v') ? tag.slice(1) : tag;
-            let body = '';
-            if (fs.existsSync('CHANGELOG.md')) {
-              const changelog = fs.readFileSync('CHANGELOG.md', 'utf8');
-              const lines = changelog.split(/\r?\n/);
-              let startIdx = -1;
-              let endIdx = -1;
-              for (let i = 0; i < lines.length; i++) {
-                if (lines[i].startsWith('## [' + version + ']')) {
-                  startIdx = i;
-                  continue;
-                }
-                if (startIdx !== -1 && lines[i].startsWith('## [')) {
-                  endIdx = i;
-                  break;
-                }
-              }
-              if (startIdx !== -1) {
-                const sectionLines = lines.slice(startIdx + 1, endIdx !== -1 ? endIdx : lines.length);
-                body = sectionLines.join('\n').trim();
-              }
-            }
-            if (!body) {
-              body = 'Release notes for version ' + tag;
-            }
-            const fsOutput = process.env.GITHUB_OUTPUT;
-            const delimiter = 'EOF_' + crypto.randomUUID().replace(/-/g, '');
-            fs.appendFileSync(fsOutput, 'body<<' + delimiter + '\n' + body + '\n' + delimiter + '\n');
-          "
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          notes="$RUNNER_TEMP/release-notes.md"
+          awk -v version="$version" '
+            /^##[[:space:]]/ { selected = ($2 == "[" version "]"); next }
+            selected { print }
+          ' CHANGELOG.md > "$notes"
+          if ! grep -q '[^[:space:]]' "$notes"; then
+            echo "::error::Missing or empty CHANGELOG.md section for $GITHUB_REF_NAME"
+            exit 1
+          fi
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
           name: Corriere ${{ github.ref_name }}
-          body: ${{ steps.extract_changelog.outputs.body }}
+          body_path: ${{ runner.temp }}/release-notes.md
           draft: false
           prerelease: false
 
