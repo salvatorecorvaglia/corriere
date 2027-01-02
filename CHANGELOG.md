@@ -9,7 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Update pnpm to `12.31.0` and Biome to `2.6.12`.
+- Update pnpm to `12.31.0` and Biome to `2.6.12`, and add the Biome schema
+  reference to `biome.json`.
+- Configure Dependabot cooldowns, grouped minor and patch updates, and scoped
+  commit messages.
+- Fail release publication when `CHANGELOG.md` has no section for the release
+  tag.
 
 ## [1.4.1] - 2026-12-22
 
